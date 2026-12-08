@@ -74,14 +74,14 @@ select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--li
 .big{font-size:44px;text-align:center}
 </style>
 <script>var D={};</script>
-<script src="data/cafe-1.js"></script><script src="data/cafe-2.js"></script>
-<script src="data/airport-1.js"></script><script src="data/airport-2.js"></script>
-<script src="data/food-1.js"></script><script src="data/food-2.js"></script>
-<script src="data/hotel-1.js"></script><script src="data/hotel-2.js"></script>
-<script src="data/shop-1.js"></script><script src="data/shop-2.js"></script>
-<script src="data/way-1.js"></script><script src="data/way-2.js"></script>
-<script src="data/doc-1.js"></script><script src="data/doc-2.js"></script>
-<script src="data/talk-1.js"></script><script src="data/talk-2.js"></script>
+<script src="cafe-1.js"></script><script src="cafe-2.js"></script>
+<script src="airport-1.js"></script><script src="airport-2.js"></script>
+<script src="food-1.js"></script><script src="food-2.js"></script>
+<script src="hotel-1.js"></script><script src="hotel-2.js"></script>
+<script src="shop-1.js"></script><script src="shop-2.js"></script>
+<script src="way-1.js"></script><script src="way-2.js"></script>
+<script src="doc-1.js"></script><script src="doc-2.js"></script>
+<script src="talk-1.js"></script><script src="talk-2.js"></script>
 <script>
 "use strict";
 const S=[
@@ -121,7 +121,7 @@ const AB={};
 async function loadAudio(key){
   if(key in AB)return;
   try{
-    const r=await Promise.all([fetch("audio/"+key+".json").then(x=>x.json()),fetch("audio/"+key+".mp3").then(x=>x.arrayBuffer())]);
+    const r=await Promise.all([fetch(key+".json").then(x=>x.json()),fetch(key+".mp3").then(x=>x.arrayBuffer())]);
     AB[key]={i:r[0],b:r[1]};
   }catch(e){AB[key]=null}
 }
